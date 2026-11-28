@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-11-28)
+
+- Add **Stock Footprint**, **Stock Large Orders** and **Stock Candle Brokers** operations (Stock Price & Trade), generated from the latest OpenAPI spec.
+
 ## 0.2.1 (2026-11-18)
 
 - Invezgo Trigger now registers itself: activating the workflow sets the account webhook through `/users/webhook` and stores the signing secret; deactivating disables it. The credential's **Webhook Secret** field is removed.

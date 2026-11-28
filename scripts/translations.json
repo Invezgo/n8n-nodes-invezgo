@@ -122,5 +122,7 @@
 	"ID postingan, diambil dari field \"id\" pada response daftar postingan (mis. \"GET /posts\").": "Post ID, from the \"id\" field of a post list response (e.g. \"GET /posts\").",
 	"Kode indeks pembanding pada grafik, mis. \"COMPOSITE\". Bila dikirim kosong (\"code=\"), setiap tanggal berisi satu baris per indeks.": "Benchmark index code on the chart, e.g. \"COMPOSITE\". When sent empty (\"code=\"), each date holds one row per index.",
 	"ID transaksi terealisasi, diambil dari field \"id\" pada response \"GET /trades\".": "Realized trade ID, from the \"id\" field of the \"GET /trades\" response.",
-	"Filter tipe laporan (opsional, huruf besar/kecil bebas).": "Filter by report type (optional, case-insensitive)."
+	"Filter tipe laporan (opsional, huruf besar/kecil bebas).": "Filter by report type (optional, case-insensitive).",
+	"Awal jendela waktu (\"HH:MM\" atau \"HH:MM:SS\", WIB). Harus kelipatan menit penuh (detik \":00\").": "Start of the time window (\"HH:MM\" or \"HH:MM:SS\", WIB). Must be on a full minute (seconds \":00\").",
+	"Akhir jendela waktu inklusif (\"HH:MM\" atau \"HH:MM:SS\", WIB). Harus berakhir di detik \":59\", tidak lebih awal dari \"timefrom\", dan maksimal 1 jam dari \"timefrom\".": "Inclusive end of the time window (\"HH:MM\" or \"HH:MM:SS\", WIB). Must end at second \":59\", not earlier than \"timefrom\", and at most 1 hour after \"timefrom\"."
 }

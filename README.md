@@ -26,7 +26,7 @@ in n8n go to **Settings → Community Nodes → Install** and enter `n8n-nodes-i
 | Resource | What you get |
 |---|---|
 | Market | Stock / broker / index lists, top gainers & losers, top foreign / BDM / retail flow, UMA, suspensions, notations, corporate action calendar, news, disclosures |
-| Stock Price & Trade | Company information, charts (daily & multi-timeframe, indicators), intraday, order book, order queue, running trade, price table, time table, price diary, seasonality, momentum |
+| Stock Price & Trade | Company information, charts (daily & multi-timeframe, indicators), intraday, order book, order queue, running trade, price table, time table, price diary, seasonality, momentum, footprint, large orders, candle brokers |
 | Broker Activity | Broker summary (by stock or by broker), broker stalker, inventory charts, distribution (sankey) chart |
 | Shareholder | Composition, KSEI, 5% / 1% holders, insider transactions, free float, relations, classifications |
 | Financial | Financial statements, key statistics, flow of funds (with charts) |

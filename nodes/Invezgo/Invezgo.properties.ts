@@ -1317,6 +1317,18 @@ export const properties: INodeProperties[] = [
 				}
 			},
 			{
+				"name": "Stock Candle Brokers",
+				"value": "stockCandleBrokers",
+				"action": "Stock Candle Brokers",
+				"description": "Get the brokers behind the trades of one time window (e.g. one candle) on a trading day: aggressor and passive sides, net per broker, and foreign lot totals. Regular board (RG) only, with a known trade side.",
+				"routing": {
+					"request": {
+						"method": "GET",
+						"url": "=/analysis/candle-brokers/{{ encodeURIComponent(String($parameter[\"code\"]).trim().toUpperCase()) }}"
+					}
+				}
+			},
+			{
 				"name": "Stock Chart",
 				"value": "stockChart",
 				"action": "Stock Chart",
@@ -1341,6 +1353,18 @@ export const properties: INodeProperties[] = [
 				}
 			},
 			{
+				"name": "Stock Footprint",
+				"value": "stockFootprint",
+				"action": "Stock Footprint",
+				"description": "Get the footprint of one trading day: traded volume per minute per price, split by aggressor side (BUY = HAKA, SELL = HAKI; the side comes from \"action\"), regular board (RG) only.",
+				"routing": {
+					"request": {
+						"method": "GET",
+						"url": "=/analysis/footprint/{{ encodeURIComponent(String($parameter[\"code\"]).trim().toUpperCase()) }}"
+					}
+				}
+			},
+			{
 				"name": "Stock Intraday Data",
 				"value": "stockIntradayData",
 				"action": "Stock Intraday Data",
@@ -1349,6 +1373,18 @@ export const properties: INodeProperties[] = [
 					"request": {
 						"method": "GET",
 						"url": "=/analysis/intraday-data/{{ encodeURIComponent(String($parameter[\"code\"]).trim().toUpperCase()) }}"
+					}
+				}
+			},
+			{
+				"name": "Stock Large Orders",
+				"value": "stockLargeOrders",
+				"action": "Stock Large Orders",
+				"description": "Get large aggressive orders for one trading day: trades are grouped by the aggressor's order number (the party that triggered the trade; the side comes from \"action\" BUY/SELL), regular board (RG) only.",
+				"routing": {
+					"request": {
+						"method": "GET",
+						"url": "=/analysis/large-orders/{{ encodeURIComponent(String($parameter[\"code\"]).trim().toUpperCase()) }}"
 					}
 				}
 			},
@@ -3346,6 +3382,190 @@ export const properties: INodeProperties[] = [
 				}
 			}
 		]
+	},
+	{
+		"displayName": "Stock Code",
+		"name": "code",
+		"required": true,
+		"type": "string",
+		"default": "",
+		"placeholder": "e.g. BBCA",
+		"description": "Code of a stock listed on the IDX, e.g. \"BBCA\". Not case-sensitive. The list of codes is available at \"/analysis/list/stock\".",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"stock"
+				],
+				"operation": [
+					"stockLargeOrders"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Date",
+		"name": "date",
+		"required": true,
+		"type": "dateTime",
+		"default": "",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"routing": {
+			"send": {
+				"type": "query",
+				"property": "date",
+				"value": "={{ String($value).slice(0, 10) }}"
+			}
+		},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"stock"
+				],
+				"operation": [
+					"stockLargeOrders"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Stock Code",
+		"name": "code",
+		"required": true,
+		"type": "string",
+		"default": "",
+		"placeholder": "e.g. BBCA",
+		"description": "Code of a stock listed on the IDX, e.g. \"BBCA\". Not case-sensitive. The list of codes is available at \"/analysis/list/stock\".",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"stock"
+				],
+				"operation": [
+					"stockCandleBrokers"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Date",
+		"name": "date",
+		"required": true,
+		"type": "dateTime",
+		"default": "",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"routing": {
+			"send": {
+				"type": "query",
+				"property": "date",
+				"value": "={{ String($value).slice(0, 10) }}"
+			}
+		},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"stock"
+				],
+				"operation": [
+					"stockCandleBrokers"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Time From (WIB)",
+		"name": "timefrom",
+		"required": true,
+		"type": "string",
+		"default": "",
+		"placeholder": "e.g. 09:00:00",
+		"description": "Start of the time window (\"HH:MM\" or \"HH:MM:SS\", WIB). Must be on a full minute (seconds \":00\").",
+		"routing": {
+			"send": {
+				"type": "query",
+				"property": "timefrom",
+				"value": "={{ $value }}"
+			}
+		},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"stock"
+				],
+				"operation": [
+					"stockCandleBrokers"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Time To (WIB)",
+		"name": "timeto",
+		"required": true,
+		"type": "string",
+		"default": "",
+		"placeholder": "e.g. 09:04:59",
+		"description": "Inclusive end of the time window (\"HH:MM\" or \"HH:MM:SS\", WIB). Must end at second \":59\", not earlier than \"timefrom\", and at most 1 hour after \"timefrom\".",
+		"routing": {
+			"send": {
+				"type": "query",
+				"property": "timeto",
+				"value": "={{ $value }}"
+			}
+		},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"stock"
+				],
+				"operation": [
+					"stockCandleBrokers"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Stock Code",
+		"name": "code",
+		"required": true,
+		"type": "string",
+		"default": "",
+		"placeholder": "e.g. BBCA",
+		"description": "Code of a stock listed on the IDX, e.g. \"BBCA\". Not case-sensitive. The list of codes is available at \"/analysis/list/stock\".",
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"stock"
+				],
+				"operation": [
+					"stockFootprint"
+				]
+			}
+		}
+	},
+	{
+		"displayName": "Date",
+		"name": "date",
+		"required": true,
+		"type": "dateTime",
+		"default": "",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"routing": {
+			"send": {
+				"type": "query",
+				"property": "date",
+				"value": "={{ String($value).slice(0, 10) }}"
+			}
+		},
+		"displayOptions": {
+			"show": {
+				"resource": [
+					"stock"
+				],
+				"operation": [
+					"stockFootprint"
+				]
+			}
+		}
 	},
 	{
 		"displayName": "Stock Code",
