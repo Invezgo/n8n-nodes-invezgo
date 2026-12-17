@@ -1401,6 +1401,18 @@ export const properties: INodeProperties[] = [
 				}
 			},
 			{
+				"name": "Stock Multi Timeframe Chart",
+				"value": "stockIndexMultiTimeframeChart",
+				"action": "Stock Multi Timeframe Chart",
+				"description": "Get multi-timeframe chart data for stocks.",
+				"routing": {
+					"request": {
+						"method": "GET",
+						"url": "=/analysis/chart/multi-time/{{ encodeURIComponent(String($parameter[\"code\"]).trim().toUpperCase()) }}"
+					}
+				}
+			},
+			{
 				"name": "Stock Order Book",
 				"value": "stockOrderBook",
 				"action": "Stock Order Book",
@@ -1493,18 +1505,6 @@ export const properties: INodeProperties[] = [
 					"request": {
 						"method": "GET",
 						"url": "=/analysis/intraday/{{ encodeURIComponent(String($parameter[\"code\"]).trim().toUpperCase()) }}"
-					}
-				}
-			},
-			{
-				"name": "Stock/Index Multi Timeframe Chart",
-				"value": "stockIndexMultiTimeframeChart",
-				"action": "Stock/Index Multi Timeframe Chart",
-				"description": "Get multi-timeframe chart data for stocks or indexes.",
-				"routing": {
-					"request": {
-						"method": "GET",
-						"url": "=/analysis/chart/multi-time/{{ encodeURIComponent(String($parameter[\"code\"]).trim().toUpperCase()) }}"
 					}
 				}
 			}
@@ -2401,7 +2401,7 @@ export const properties: INodeProperties[] = [
 		"required": true,
 		"type": "dateTime",
 		"default": "",
-		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data. Limited to the last 3 months; older dates are rejected (422).",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -3254,7 +3254,7 @@ export const properties: INodeProperties[] = [
 		"type": "string",
 		"default": "",
 		"placeholder": "e.g. BBCA",
-		"description": "Stock code (e.g. \"BBCA\") or index code (e.g. \"COMPOSITE\"). The lists of codes are available at \"/analysis/list/stock\" and \"/analysis/list/index\".",
+		"description": "Stock code (e.g. \"BBCA\"). The list of codes is available at \"/analysis/list/stock\".",
 		"displayOptions": {
 			"show": {
 				"resource": [
@@ -3372,7 +3372,7 @@ export const properties: INodeProperties[] = [
 					}
 				],
 				"default": "D",
-				"description": "Candle timeframe: \"1\", \"5\", \"15\", \"30\", \"60\" = minutes; \"D\" = daily, \"W\" = weekly, \"M\" = monthly. Historical data limit: \"1\" = 3 months, \"5\" = 6 months, \"15\" = 12 months, others 24 months. Optional, default \"D\"; must be uppercase.",
+				"description": "Candle timeframe: \"1\", \"5\", \"15\", \"30\", \"60\" = minutes; \"D\" = daily, \"W\" = weekly, \"M\" = monthly. Historical data limit: \"1\" = 1 month, \"5\" = 2 months, \"15\" = 4 months, \"30\" = 6 months, \"60\" = 12 months, \"D\"/\"W\"/\"M\" = 24 months. Optional, default \"D\"; must be uppercase.",
 				"routing": {
 					"send": {
 						"type": "query",
@@ -3408,7 +3408,7 @@ export const properties: INodeProperties[] = [
 		"required": true,
 		"type": "dateTime",
 		"default": "",
-		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data. Limited to the last 3 months; older dates are rejected (422).",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -3452,7 +3452,7 @@ export const properties: INodeProperties[] = [
 		"required": true,
 		"type": "dateTime",
 		"default": "",
-		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data. Limited to the last 3 months; older dates are rejected (422).",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -3548,7 +3548,7 @@ export const properties: INodeProperties[] = [
 		"required": true,
 		"type": "dateTime",
 		"default": "",
-		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data. Limited to the last 3 months; older dates are rejected (422).",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -3978,7 +3978,7 @@ export const properties: INodeProperties[] = [
 		"typeOptions": {
 			"minValue": 1
 		},
-		"description": "Number of most recent months to show, e.g. \"6\" for the last 6 months. TRIAL accounts are limited to 12 months.",
+		"description": "Number of recent months to show, e.g. \"6\" for the last 6 months, up to 24 (the last 2 years). TRIAL accounts are limited to 12 months.",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -4025,7 +4025,7 @@ export const properties: INodeProperties[] = [
 		"typeOptions": {
 			"minValue": 1
 		},
-		"description": "Number of most recent months to show, e.g. \"6\" for the last 6 months. TRIAL accounts are limited to 12 months.",
+		"description": "Number of recent months to show, e.g. \"6\" for the last 6 months, up to 24 (the last 2 years). TRIAL accounts are limited to 12 months.",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -4091,7 +4091,7 @@ export const properties: INodeProperties[] = [
 		"typeOptions": {
 			"minValue": 1
 		},
-		"description": "Number of most recent months to show, e.g. \"6\" for the last 6 months. TRIAL accounts are limited to 12 months.",
+		"description": "Number of recent months to show, e.g. \"6\" for the last 6 months, up to 24 (the last 2 years). TRIAL accounts are limited to 12 months.",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -6268,7 +6268,7 @@ export const properties: INodeProperties[] = [
 		"required": true,
 		"type": "dateTime",
 		"default": "",
-		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data. Limited to the last 3 months; older dates are rejected (422).",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -6375,7 +6375,7 @@ export const properties: INodeProperties[] = [
 		"required": true,
 		"type": "dateTime",
 		"default": "",
-		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data. Limited to the last 3 months; older dates are rejected (422).",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -6660,7 +6660,7 @@ export const properties: INodeProperties[] = [
 		"required": true,
 		"type": "dateTime",
 		"default": "",
-		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data. Limited to the last 3 months; older dates are rejected (422).",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -6856,7 +6856,7 @@ export const properties: INodeProperties[] = [
 		"required": true,
 		"type": "dateTime",
 		"default": "",
-		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data. Limited to the last 3 months; older dates are rejected (422).",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -6900,7 +6900,7 @@ export const properties: INodeProperties[] = [
 		"required": true,
 		"type": "dateTime",
 		"default": "",
-		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data.",
+		"description": "Data date (\"YYYY-MM-DD\"). Use a trading day; market holidays may return empty data. Limited to the last 3 months; older dates are rejected (422).",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -6990,11 +6990,11 @@ export const properties: INodeProperties[] = [
 		"name": "range",
 		"required": true,
 		"type": "number",
-		"default": 3,
+		"default": 2,
 		"typeOptions": {
 			"minValue": 1
 		},
-		"description": "Number of years of historical data used to compute the monthly price seasonality, e.g. \"3\" for the last 3 years. Effective maximum is 20.",
+		"description": "Number of years of historical data used to compute the monthly seasonal price pattern, e.g. \"2\" for the last 2 years. The effective maximum is 2 (larger values are capped at 2).",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -7687,14 +7687,10 @@ export const properties: INodeProperties[] = [
 			{
 				"name": "Q3",
 				"value": "Q3"
-			},
-			{
-				"name": "Q4",
-				"value": "Q4"
 			}
 		],
 		"default": "FY",
-		"description": "Report period: \"FY\" = annual, \"Q\" = all quarters, \"Q1\"–\"Q4\" = a specific quarter.",
+		"description": "Report period: \"FY\" = annual, \"Q\" = all quarters, \"Q1\"–\"Q3\" = a specific quarter.",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -7734,11 +7730,11 @@ export const properties: INodeProperties[] = [
 				"displayName": "Limit",
 				"name": "limit",
 				"type": "number",
-				"default": 8,
+				"default": 2,
 				"typeOptions": {
 					"minValue": 1
 				},
-				"description": "Number of most recent report periods to show.",
+				"description": "Number of recent report periods to show, covering at most the last 2 years: \"type=Q\" max 8 (default 8), \"FY\" and \"Q1\"–\"Q3\" max 2 (default 2).",
 				"routing": {
 					"send": {
 						"type": "query",
@@ -7832,14 +7828,10 @@ export const properties: INodeProperties[] = [
 			{
 				"name": "Q3",
 				"value": "Q3"
-			},
-			{
-				"name": "Q4",
-				"value": "Q4"
 			}
 		],
 		"default": "FY",
-		"description": "Report period: \"FY\" = annual, \"Q\" = all quarters, \"Q1\"–\"Q4\" = a specific quarter.",
+		"description": "Report period: \"FY\" = annual, \"Q\" = all quarters, \"Q1\"–\"Q3\" = a specific quarter.",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -7905,11 +7897,11 @@ export const properties: INodeProperties[] = [
 				"displayName": "Limit",
 				"name": "limit",
 				"type": "number",
-				"default": 8,
+				"default": 2,
 				"typeOptions": {
 					"minValue": 1
 				},
-				"description": "Number of most recent report periods to show.",
+				"description": "Number of recent report periods to show, covering at most the last 2 years: \"type=Q\" max 8 (default 8), \"FY\" and \"Q1\"–\"Q3\" max 2 (default 2).",
 				"routing": {
 					"send": {
 						"type": "query",
@@ -7964,14 +7956,10 @@ export const properties: INodeProperties[] = [
 			{
 				"name": "Q3",
 				"value": "Q3"
-			},
-			{
-				"name": "Q4",
-				"value": "Q4"
 			}
 		],
 		"default": "FY",
-		"description": "Report period: \"FY\" = annual, \"Q\" = all quarters, \"Q1\"–\"Q4\" = a specific quarter.",
+		"description": "Report period: \"FY\" = annual, \"Q\" = all quarters, \"Q1\"–\"Q3\" = a specific quarter.",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -8011,11 +7999,11 @@ export const properties: INodeProperties[] = [
 				"displayName": "Limit",
 				"name": "limit",
 				"type": "number",
-				"default": 8,
+				"default": 2,
 				"typeOptions": {
 					"minValue": 1
 				},
-				"description": "Number of most recent periods to show.",
+				"description": "Number of recent report periods to show, covering at most the last 2 years: \"type=Q\" max 8 (default 8), \"FY\" and \"Q1\"–\"Q3\" max 2 (default 2).",
 				"routing": {
 					"send": {
 						"type": "query",
@@ -8070,14 +8058,10 @@ export const properties: INodeProperties[] = [
 			{
 				"name": "Q3",
 				"value": "Q3"
-			},
-			{
-				"name": "Q4",
-				"value": "Q4"
 			}
 		],
 		"default": "FY",
-		"description": "Report period: \"FY\" = annual, \"Q\" = all quarters, \"Q1\"–\"Q4\" = a specific quarter.",
+		"description": "Report period: \"FY\" = annual, \"Q\" = all quarters, \"Q1\"–\"Q3\" = a specific quarter.",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -8143,11 +8127,11 @@ export const properties: INodeProperties[] = [
 				"displayName": "Limit",
 				"name": "limit",
 				"type": "number",
-				"default": 8,
+				"default": 2,
 				"typeOptions": {
 					"minValue": 1
 				},
-				"description": "Number of most recent periods to show (default 8). Maximum 8 for quarterly periods (\"Q\", \"Q1\"-\"Q4\") and 3 for \"type=FY\"; since the default of 8 exceeds the FY limit, \"limit\" (1-3) is required when \"type=FY\".",
+				"description": "Number of recent report periods to show, covering at most the last 2 years: \"type=Q\" max 8 (default 8), \"FY\" and \"Q1\"–\"Q3\" max 2 (default 2).",
 				"routing": {
 					"send": {
 						"type": "query",
@@ -8202,14 +8186,10 @@ export const properties: INodeProperties[] = [
 			{
 				"name": "Q3",
 				"value": "Q3"
-			},
-			{
-				"name": "Q4",
-				"value": "Q4"
 			}
 		],
 		"default": "FY",
-		"description": "Report period: \"FY\" = annual, \"Q\" = all quarters, \"Q1\"–\"Q4\" = a specific quarter.",
+		"description": "Report period: \"FY\" = annual, \"Q\" = all quarters, \"Q1\"–\"Q3\" = a specific quarter.",
 		"routing": {
 			"send": {
 				"type": "query",
@@ -8249,11 +8229,11 @@ export const properties: INodeProperties[] = [
 				"displayName": "Limit",
 				"name": "limit",
 				"type": "number",
-				"default": 8,
+				"default": 2,
 				"typeOptions": {
 					"minValue": 1
 				},
-				"description": "Number of most recent periods to show.",
+				"description": "Number of recent report periods to show, covering at most the last 2 years: \"type=Q\" max 8 (default 8), \"FY\" and \"Q1\"–\"Q3\" max 2 (default 2).",
 				"routing": {
 					"send": {
 						"type": "query",
@@ -11667,6 +11647,20 @@ export const properties: INodeProperties[] = [
 		},
 		"options": [
 			{
+				"displayName": "End Date",
+				"name": "to",
+				"type": "dateTime",
+				"default": "",
+				"description": "End date (\"YYYY-MM-DD\", WIB), inclusive. Optional; no end limit by default.",
+				"routing": {
+					"send": {
+						"type": "query",
+						"property": "to",
+						"value": "={{ String($value).slice(0, 10) }}"
+					}
+				}
+			},
+			{
 				"displayName": "Limit",
 				"name": "limit",
 				"type": "number",
@@ -11697,6 +11691,20 @@ export const properties: INodeProperties[] = [
 						"type": "query",
 						"property": "page",
 						"value": "={{ $value }}"
+					}
+				}
+			},
+			{
+				"displayName": "Start Date",
+				"name": "from",
+				"type": "dateTime",
+				"default": "",
+				"description": "Start date (\"YYYY-MM-DD\", WIB), inclusive. Optional; at most 2 years back, defaults to the last 2 years. Must be on or before \"to\".",
+				"routing": {
+					"send": {
+						"type": "query",
+						"property": "from",
+						"value": "={{ String($value).slice(0, 10) }}"
 					}
 				}
 			},
@@ -11735,6 +11743,20 @@ export const properties: INodeProperties[] = [
 		},
 		"options": [
 			{
+				"displayName": "End Date",
+				"name": "to",
+				"type": "dateTime",
+				"default": "",
+				"description": "End date (\"YYYY-MM-DD\", WIB), inclusive. Optional; no end limit by default.",
+				"routing": {
+					"send": {
+						"type": "query",
+						"property": "to",
+						"value": "={{ String($value).slice(0, 10) }}"
+					}
+				}
+			},
+			{
 				"displayName": "Limit",
 				"name": "limit",
 				"type": "number",
@@ -11765,6 +11787,20 @@ export const properties: INodeProperties[] = [
 						"type": "query",
 						"property": "page",
 						"value": "={{ $value }}"
+					}
+				}
+			},
+			{
+				"displayName": "Start Date",
+				"name": "from",
+				"type": "dateTime",
+				"default": "",
+				"description": "Start date (\"YYYY-MM-DD\", WIB), inclusive. Optional; at most 2 years back, defaults to the last 2 years. Must be on or before \"to\".",
+				"routing": {
+					"send": {
+						"type": "query",
+						"property": "from",
+						"value": "={{ String($value).slice(0, 10) }}"
 					}
 				}
 			},

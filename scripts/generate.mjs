@@ -45,6 +45,9 @@ const OP_NAMES = {
 	Screener: 'Run Screen', 'API Usage': 'Get Quota', Watchlist: 'Get Items',
 };
 
+// Keep operation values stable when the API renames a summary, so saved workflows keep working.
+const OP_VALUES = { 'Stock Multi Timeframe Chart': 'stockIndexMultiTimeframeChart' };
+
 const title = (s) => s.replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\b\w/g, (c) => c.toUpperCase());
 const camel = (s) => s.replace(/[^a-zA-Z0-9]+(.)?/g, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./, (c) => c.toLowerCase());
 const clean = (s = '') => s.replace(/`/g, '"').replace(/\s+/g, ' ').trim();
@@ -132,7 +135,7 @@ for (const [path, methods] of Object.entries(spec.paths)) {
 		const res = RESOURCES.find(([, , re]) => re.test(path))?.[0];
 		if (!res) throw new Error(`No resource for ${path}`);
 		const name = clean(op.summary.replace(/\[REALTIME\]\s*/, ''));
-		const value = camel(name);
+		const value = OP_VALUES[name] ?? camel(name);
 		const show = { resource: [res], operation: [value] };
 		const top = [];
 		const optional = [];

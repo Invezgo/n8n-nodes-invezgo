@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (2026-12-17)
+
+- Sync with the latest OpenAPI spec (v1.2):
+  - **News** and **Disclosure** get optional **Start Date** / **End Date** filters.
+  - Stock multi-timeframe chart is renamed **Stock Multi Timeframe Chart** (stock codes only); its operation value is unchanged, so existing workflows keep working.
+  - Financial report **Type** no longer offers `Q4` (removed by the API).
+  - Updated parameter descriptions (new history limits for timeframes, price diary/seasonal, financial periods, trade dates).
+
 ## 0.3.0 (2026-11-28)
 
 - Add **Stock Footprint**, **Stock Large Orders** and **Stock Candle Brokers** operations (Stock Price & Trade), generated from the latest OpenAPI spec.
